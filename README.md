@@ -338,7 +338,7 @@ ROLLBACK;
 * **Query 1: Sovereign Market Fulfillment & Operational Risk Performance Indices**
 ```mysql
 SELECT
-    c.country
+    c.country,
     COUNT(CASE WHEN o.status IS NOT NULL THEN 1 END) AS total_shipped,
     COUNT(CASE WHEN o.status = 'Shipped' THEN 1 END) AS status_shipped,
     COUNT(CASE WHEN o.status = 'In Process' THEN 1 END) AS status_in_process,
