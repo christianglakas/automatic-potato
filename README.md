@@ -123,7 +123,7 @@ LIMIT 5;
 * **Query 1: Basic Summary Metrics**
 ```mysql
 SELECT 
-    COUNT(orderNumber) AS total_orders_processed,
+    COUNT(DISTINCT orderNumber) AS total_orders_processed,
     SUM(quantityOrdered) AS total_items_sold,
     MIN(priceEach) AS cheapest_item_sold,
     MAX(priceEach) AS most_expensive_item_sold,
