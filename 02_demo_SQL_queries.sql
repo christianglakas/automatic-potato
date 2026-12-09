@@ -650,7 +650,7 @@ FROM orders;
 -- Now let's create a Pivot table using COUNT & CASE, with rows for each country and columns for each shipping status.
 SELECT
 	c.country,
-    COUNT(CASE WHEN o.status IS NOT NULL THEN 1 END) AS total_shipped,
+    COUNT(CASE WHEN o.status IS NOT NULL THEN 1 END) AS total_ordered,
     COUNT(CASE WHEN o.status = 'Shipped' THEN 1 END) AS status_shipped,
     COUNT(CASE WHEN o.status = 'In Process' THEN 1 END) AS status_in_process,
     COUNT(CASE WHEN o.status = 'Disputed' THEN 1 END) AS status_disputed,
@@ -663,10 +663,10 @@ FROM
 	INNER JOIN orders o 
 		ON c.customerNumber = o.customerNumber
 GROUP BY c.country
-ORDER BY total_shipped DESC, country
+ORDER BY total_ordered DESC, country
 LIMIT 10;
 /*
-| country     | total_shipped | status_shipped | status_in_process | status_disputed | status_resolved | status_on_hold | status_cancelled | status_unknown_or_error |
+| country     | total_ordered | status_shipped | status_in_process | status_disputed | status_resolved | status_on_hold | status_cancelled | status_unknown_or_error |
 |-------------|---------------|----------------|-------------------|-----------------|-----------------|----------------|------------------|-------------------------|
 | USA         | 112           | 105            | 2                 | 0               | 1               | 3              | 1                | 0                       |
 | France      | 37            | 36             | 1                 | 0               | 0               | 0              | 0                | 0                       |
