@@ -739,7 +739,7 @@ LIMIT 10;
 
 
 -- 3) Enterprise Revenue Reporting Layer & Global Account Index
--- Goal: Establish a permanent, standardized cross-functional data asset that tracks international customer purchase volume and lifetime revenue contributions for business intelligence tools.
+-- Goal: Establish a permanent, standardized cross-functional data asset that tracks international customer purchase volume and lifetime revenue contributions (subtracting cancelled order value) for business intelligence tools.
 -- Requires: 
 --   1. Direct the schema to instantiate a reusable, virtual calculation table using the CREATE OR REPLACE VIEW architecture.
 --   2. Consolidate relational customer, order registry, and item ledger tables via a series of horizontal LEFT JOIN operations.
@@ -770,7 +770,7 @@ ORDER BY
 
 
 -- 4) Reporting Layer Validation & Base Architecture Audit
--- Goal: Verify the newly created enterprise view by extracting high-volume active accounts, then inspect existing system shortcuts to audit default query performance. Remove cancelled orders from customer_lifetime_revenue calculation.
+-- Goal: Verify the newly created enterprise view by extracting high-volume active accounts, then inspect existing system shortcuts to audit default query performance.
 -- Requires: 
 --   1. Query the virtual view using a WHERE filter to isolate high-volume accounts (accounts with more than 2 orders).
 --   2. Use the SHOW INDEX command on the customer registry table to view existing data-retrieval pathways.
