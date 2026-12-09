@@ -384,6 +384,7 @@ SELECT
 FROM customers c
     LEFT JOIN orders o
         ON c.customerNumber = o.customerNumber
+        AND o.status <> 'Cancelled'
     LEFT JOIN orderdetails od
         ON o.orderNumber = od.orderNumber
 GROUP BY 
