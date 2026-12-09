@@ -339,7 +339,7 @@ ROLLBACK;
 ```mysql
 SELECT
     c.country,
-    COUNT(CASE WHEN o.status IS NOT NULL THEN 1 END) AS total_shipped,
+    COUNT(CASE WHEN o.status IS NOT NULL THEN 1 END) AS total_ordered,
     COUNT(CASE WHEN o.status = 'Shipped' THEN 1 END) AS status_shipped,
     COUNT(CASE WHEN o.status = 'In Process' THEN 1 END) AS status_in_process,
     COUNT(CASE WHEN o.status = 'Disputed' THEN 1 END) AS status_disputed,
@@ -352,7 +352,7 @@ FROM
     INNER JOIN orders o
         ON c.customerNumber = o.customerNumber
 GROUP BY c.country
-ORDER BY total_shipped DESC
+ORDER BY total_ordered DESC
 LIMIT 10;
 ```
 
