@@ -756,6 +756,7 @@ SELECT
 FROM customers c
 	LEFT JOIN orders o
 		ON c.customerNumber = o.customerNumber
+        AND o.status <> 'Cancelled'
 	LEFT JOIN orderdetails od
 		ON o.orderNumber = od.orderNumber
 GROUP BY 
@@ -769,7 +770,7 @@ ORDER BY
 
 
 -- 4) Reporting Layer Validation & Base Architecture Audit
--- Goal: Verify the newly created enterprise view by extracting high-volume active accounts, then inspect existing system shortcuts to audit default query performance.
+-- Goal: Verify the newly created enterprise view by extracting high-volume active accounts, then inspect existing system shortcuts to audit default query performance. Remove cancelled orders from customer_lifetime_revenue calculation.
 -- Requires: 
 --   1. Query the virtual view using a WHERE filter to isolate high-volume accounts (accounts with more than 2 orders).
 --   2. Use the SHOW INDEX command on the customer registry table to view existing data-retrieval pathways.
@@ -781,18 +782,18 @@ LIMIT 10;
 /*
 | customerName                 | customerNumber | country     | total_orders_placed | customer_lifetime_revenue |
 |------------------------------|----------------|-------------|---------------------|---------------------------|
-| Euro+ Shopping Channel       | 141            | Spain       | 26                  | 820689.54                 |
+| Euro+ Shopping Channel       | 141            | Spain       | 25                  | 773624.18                 |
 | Mini Gifts Distributors Ltd. | 124            | USA         | 17                  | 591827.34                 |
 | Australian Collectors, Co.   | 114            | Australia   | 5                   | 180585.07                 |
 | Muscle Machine Inc           | 151            | USA         | 4                   | 177913.95                 |
 | La Rochelle Gifts            | 119            | France      | 4                   | 158573.12                 |
 | Dragon Souveniers, Ltd.      | 148            | Singapore   | 5                   | 156251.03                 |
 | Down Under Souveniers, Inc   | 323            | New Zealand | 5                   | 154622.08                 |
-| Land of Toys Inc.            | 131            | USA         | 4                   | 149085.15                 |
 | AV Stores, Co.               | 187            | UK          | 3                   | 148410.09                 |
 | The Sharp Gifts Warehouse    | 450            | USA         | 4                   | 143536.27                 |
+| Salzburg Collectables        | 382            | Austria     | 4                   | 137480.07                 |
 */
-	-- The highest and 2nd-highest revenue-generating customers have generated over 4x ($820k) and 3x ($591k) as much revenue, respectively, as any other customer (all others under $181k).
+	-- The highest and 2nd-highest revenue-generating customers have generated over 4x and 3x as much revenue, respectively, as any other customer (Euro+ Shopping Channel: $773k; Mini Gifts Distributors Ltd: $591k; all others under $181k).
 
 -- Next, 
 SHOW INDEX FROM customers;
