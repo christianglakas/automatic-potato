@@ -108,7 +108,7 @@ LIMIT 5;
 --  Goal: Find total order volume, total items sold, price ranges and average item price. 
 --  Requires: Standard aggregations.
 SELECT 
-	COUNT(orderNumber) AS total_orders_processed,
+	COUNT(DISTINCT orderNumber) AS total_orders_processed,
     SUM(quantityOrdered) AS total_items_sold,
     MIN(priceEach) AS cheapest_item_sold,
     MAX(priceEach) AS most_expensive_item_sold,
@@ -117,7 +117,7 @@ FROM orderdetails;
 /*
 | total_orders_processed | total_items_sold | cheapest_item_sold | most_expensive_item_sold | overall_average_item_price |
 |------------------------|------------------|--------------------|--------------------------|----------------------------|
-| 2996                   | 105516           | 26.55              | 214.30                   | 90.769499                  |
+| 326                    | 105516           | 26.55              | 214.30                   | 90.769499                  |
 */
 
 
