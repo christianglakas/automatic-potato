@@ -6,7 +6,7 @@ I created this portfolio project to demonstrate the commands I've learned in my 
 
 I then worked with NotebookLM to generate a list of relevant business questions and database management tasks for the portfolio. Although I told it which commands I'd like to use, it initially came up with queries and database management commands that were well beyond my capabilities, and I went through several iterations of asking it to simplify the queries, giving it specific examples of which queries I felt confident I could recreate on my own and which I did not. 
 
-If you look in the SQL file "02_demo_SQL_queries.sql", you can see that I present each demonstration with the business question that initiated the query, as well as a short description of the SQL commands found in the subsequent query.
+If you look in the SQL file "02_demo_SQL_queries.sql", you can see that I present each demonstration with the business question that initiated the query (a "Goal:" statement), as well as a short description of the SQL commands found in the subsequent query (a "Requires:" statement). Thank you for your time.
 
 ## Table of Contents
 - [Prerequisites](#prerequisites)
