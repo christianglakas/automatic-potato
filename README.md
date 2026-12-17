@@ -2,7 +2,11 @@
 ## MySQL Portfolio Project: Commercial Operations & Database Optimization  
 by **Christian Glakas**
 
-A comprehensive, production-ready SQL portfolio spanning five architectural domains. This repository showcases how targeted database engineering, query optimization, and advanced analytics transform raw relational schemas into highly performant, executive-ready commercial business intelligence.
+I created this portfolio project to demonstrate the commands I've learned in my Maven Analytics courses on data analysis and database management. I would have used the problems I completed in my coursework, but the commands I wanted to demonstrated were applied across several different datasets, and I wanted to limit this document to only one. I chose the "classic models" dataset. 
+
+I then worked with NotebookLM to generate a list of relevant business questions and database management tasks for the portfolio. Although I told it which commands I'd like to use, it initially came up with queries and database management commands that were well beyond my capabilities, and I went through several iterations of asking it to simplify the queries, giving it specific examples of which queries I felt confident I could recreate on my own and which I did not. 
+
+If you look in the SQL file "02_demo_SQL_queries.sql", you can see that I present each demonstration with the business question that initiated the query, as well as a short description of the SQL commands found in the subsequent query.
 
 ## Table of Contents
 - [Prerequisites](#prerequisites)
